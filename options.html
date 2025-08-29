@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nano Banana Try-On Assistant — Settings</title>
+  <style>
+    :root {
+      --brand-start: #6366f1; /* indigo-500 */
+      --brand-end: #8b5cf6;   /* violet-500 */
+      --bg: #f6f7fb;
+      --text: #0f172a;        /* slate-900 */
+      --muted: #64748b;       /* slate-500 */
+      --card: #ffffff;
+      --border: #e5e7eb;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      margin: 0;
+      background:
+        radial-gradient(1200px 600px at -10% -10%, rgba(99,102,241,0.10), transparent 60%),
+        radial-gradient(1000px 500px at 110% -20%, rgba(139,92,246,0.10), transparent 60%),
+        var(--bg);
+      color: var(--text);
+    }
+
+    a { color: var(--brand-start); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Topbar */
+    .topbar {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+    .brand-mark {
+      width: 28px; height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--brand-start), var(--brand-end));
+      box-shadow: 0 6px 18px rgba(99,102,241,0.35);
+    }
+    .top-actions { display: flex; gap: 14px; }
+    .top-actions .badge {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: #3730a3;
+      font-size: 12px;
+      border: 1px solid #e0e7ff;
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 1200px;
+      margin: 10px auto 40px;
+      padding: 0 20px 10px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+    .hero-copy {
+      background: rgba(255,255,255,0.6);
+      backdrop-filter: saturate(140%) blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 30px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.05);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #ecfeff;
+      color: #155e75;
+      font-weight: 600;
+      border: 1px solid #a5f3fc;
+      font-size: 12px;
+    }
+    .hero h1 {
+      margin: 14px 0 10px;
+      font-size: 42px;
+      line-height: 1.12;
+      letter-spacing: -0.4px;
+      font-weight: 800;
+    }
+    .subhead { color: var(--muted); margin-bottom: 18px; }
+    .hero-badges { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .badge { font-size: 12px; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--border); color: #334155; background: #fff; }
+
+    /* Card / Form */
+    .container.form-card {
+      background: var(--card);
+      padding: 26px;
+      border-radius: 16px;
+      box-shadow: 0 24px 48px rgba(2, 8, 23, 0.08);
+      border: 1px solid var(--border);
+    }
+    .container h2 {
+      margin: 0 0 8px;
+      font-size: 20px;
+    }
+    .container p.lead { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
+
+    .form-group { margin-bottom: 16px; }
+    label { display: block; margin-bottom: 8px; font-weight: 600; color: #111827; }
+    input[type="text"], input[type="password"] {
+      width: 100%;
+      padding: 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: inherit;
+      background: #fff;
+    }
+    input[type="text"]:focus, input[type="password"]:focus { outline: none; border-color: var(--brand-start); box-shadow: 0 0 0 3px rgba(99,102,241,0.15); }
+    
+    .key-input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .toggle-btn {
+      position: absolute;
+      right: 8px;
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 4px;
+      transition: color 0.2s ease;
+    }
+    .toggle-btn:hover {
+      color: var(--brand-start);
+    }
+    .toggle-btn svg {
+      width: 16px;
+      height: 16px;
+    }
+    .input-help { color: var(--muted); font-size: 12px; margin-top: 6px; }
+
+    .btn {
+      background: linear-gradient(135deg, var(--brand-start) 0%, var(--brand-end) 100%);
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      width: 100%;
+    }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 10px 24px rgba(99, 102, 241, 0.28); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-secondary { background: #f8fafc; color: #0f172a; border: 1px solid var(--border); }
+    .btn-small { padding: 8px 12px; font-size: 12px; border-radius: 8px; }
+
+    .status { margin-top: 16px; padding: 12px; border-radius: 10px; font-size: 14px; }
+    .status.success { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .status.error { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+    .hidden { display: none; }
+
+    .instructions {
+      background: #f8fafc;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+    .instructions h3 { margin: 0 0 8px; color: #0f172a; font-size: 16px; }
+    .instructions ol { margin: 0; padding-left: 18px; color: #334155; }
+    .instructions li { margin-bottom: 6px; }
+
+    /* Photo Upload Styles */
+    .photo-upload-container { margin-top: 8px; }
+    .photo-upload-area {
+      border: 1.5px dashed #cfd7e3;
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      background: #f8fafc;
+    }
+    .photo-upload-area:hover { border-color: var(--brand-start); background: #f1f5ff; }
+    .photo-input { display: none; }
+    .upload-placeholder { color: #6b7280; }
+    .upload-placeholder svg { color: var(--brand-start); margin-bottom: 8px; }
+    .upload-placeholder p { margin: 6px 0; font-size: 13px; }
+    .upload-hint { font-size: 12px; opacity: 0.8; margin-top: 2px; }
+    .photo-preview { text-align: center; margin-top: 12px; }
+    .photo-preview img { max-width: 200px; max-height: 200px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 10px; }
+
+    /* Demo Preview */
+    .demo-preview { 
+      margin-top: 24px; 
+    }
+    .demo-flow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+    .flow-step {
+      text-align: center;
+      background: white; 
+      border: 1px solid var(--border); 
+      border-radius: 16px; 
+      padding: 18px; 
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      min-width: 160px;
+      position: relative;
+    }
+    .flow-step:nth-child(1), .flow-step:nth-child(2), .flow-step:nth-child(3) {
+      min-width: 100px;
+      padding: 20px;
+    }
+    .flow-step:nth-child(4) {
+      min-width: 280px;
+      padding: 28px;
+    }
+    .step-number {
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 24px;
+      height: 24px;
+      background: var(--brand-start);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 12px;
+    }
+    .flow-step h4 { 
+      margin: 0 0 16px; 
+      font-size: 16px; 
+      font-weight: 600; 
+      color: var(--text);
+    }
+    .flow-step:nth-child(1) h4, .flow-step:nth-child(2) h4, .flow-step:nth-child(3) h4 {
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+    .flow-step:nth-child(4) h4 {
+      font-size: 20px;
+      margin-bottom: 24px;
+    }
+    .demo-image { 
+      width: 100%; 
+      max-width: 100px; 
+      height: auto; 
+      border-radius: 12px; 
+      border: 2px solid var(--border);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .flow-step:nth-child(4) .demo-image {
+      max-width: 200px;
+    }
+    .flow-arrow {
+      font-size: 20px;
+      color: var(--muted);
+      font-weight: 400;
+    }
+    .prompt-box {
+      background: #f8fafc;
+      color: var(--text);
+      padding: 6px;
+      border-radius: 12px;
+      text-align: center;
+      min-height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border);
+      position: relative;
+    }
+    .prompt-box p {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--muted);
+    }
+    .quote-mark {
+      position: absolute;
+      font-size: 18px;
+      color: var(--brand-start);
+      opacity: 0.6;
+    }
+    .quote-mark:first-child {
+      top: 6px;
+      left: 8px;
+    }
+    .quote-mark:last-child {
+      bottom: 6px;
+      right: 8px;
+    }
+    .result-comparison {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+    }
+    .comparison-item {
+      text-align: center;
+    }
+    .comparison-item .label {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .comparison-item .demo-image {
+      max-width: 180px;
+    }
+
+    /* Footer */
+    .footer { max-width: 1200px; margin: 26px auto 40px; padding: 0 20px 40px; color: #64748b; font-size: 12px; text-align: center; }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 34px; }
+      .demo-flow { 
+        flex-direction: column; 
+        gap: 16px; 
+      }
+      .flow-arrow { 
+        transform: rotate(90deg); 
+        font-size: 24px; 
+      }
+    }
+    @media (max-width: 640px) {
+      .hero h1 { font-size: 28px; }
+      .flow-step { 
+        min-width: auto; 
+        width: 100%; 
+      }
+      .result-comparison {
+        flex-direction: column;
+        gap: 16px;
+      }
+    }
+  </style>
+  
+  <!--
+    Note: All existing IDs referenced in options.js are preserved.
+  -->
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark"></div>
+      <div>Nano Banana Try-On Assistant</div>
+    </div>
+    <div class="top-actions">
+      <span class="badge">Powered by Gemini</span>
+    </div>
+  </header>
+
+  <main class="hero">
+    <div class="hero-grid">
+      <section class="hero-copy">
+        <span class="eyebrow">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M4 9h16"/></svg>
+          Experimental AI demo
+        </span>
+        <h1>Try on clothes with AI magic</h1>
+        <p class="subhead">A fun experiment using Gemini to virtually fit any outfit you find online.</p>
+        <div class="hero-badges">
+          <span class="badge">Powered by Gemini</span>
+          <span class="badge">No addtional costs</span>
+          <span class="badge">Works with any shopping site</span>
+        </div>
+
+        <div class="demo-preview">
+          <div class="demo-flow">
+            <div class="flow-step">
+              <div class="step-number">1</div>
+              <div class="step-content">
+                <h4>Upload Your Photo</h4>
+                <img src="public/profile.jpg" alt="Your profile photo" class="demo-image">
+              </div>
+            </div>
+            
+            <div class="flow-arrow">→</div>
+            
+            <div class="flow-step">
+              <div class="step-number">2</div>
+              <div class="step-content">
+                <h4>Go to item and select image</h4>
+                <img src="public/original.jpg" alt="Shopping site with outfit" class="demo-image">
+              </div>
+            </div>
+            
+            <div class="flow-arrow">→</div>
+            
+            <div class="flow-step">
+              <div class="step-number">3</div>
+              <div class="step-content">
+                <h4>Add your instructions</h4>
+                <div class="prompt-box">
+                  <p style="font-style: italic;">what would I look like in this outfit?</p>
+                </div>
+              </div>
+            </div>
+            
+            <div class="flow-arrow">→</div>
+            
+            <div class="flow-step">
+              <div class="step-number">4</div>
+              <div class="step-content">
+                <h4>See the Magic!</h4>
+                <div class="result-comparison">
+                  <div class="comparison-item">
+                    <span class="label">Before</span>
+                    <img src="public/original.jpg" alt="Original outfit" class="demo-image">
+                  </div>
+                  <div class="comparison-item">
+                    <span class="label">After</span>
+                    <img src="public/elon.jpg" alt="AI try-on result" class="demo-image">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="container form-card">
+        <h2>Get started with Gemini</h2>
+        <p class="lead">Add your API key and optionally upload a photo to see how the AI works.</p>
+
+        <div class="instructions">
+          <h3>How to get a Gemini API key</h3>
+          <ol>
+            <li>Visit <a href="https://makersuite.google.com/app/apikey" target="_blank" rel="noreferrer">Google AI Studio</a></li>
+            <li>Sign in with your Google account</li>
+            <li>Click "Create API Key"</li>
+            <li>Copy the key and paste it below</li>
+          </ol>
+        </div>
+
+        <form id="optionsForm">
+          <div class="form-group">
+            <label for="apiKey">Gemini API Key</label>
+            <div class="key-input-wrapper">
+              <input type="password" id="apiKey" name="apiKey" placeholder="Paste your Gemini API key" autocomplete="off" spellcheck="false">
+              <button type="button" id="toggleKeyVisibility" class="toggle-btn" title="Show/Hide key">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+            </div>
+            <div class="input-help">Your key stays in your browser - nothing gets sent to us.</div>
+          </div>
+
+          <div class="form-group">
+            <label for="userPhoto">Your Photo (Optional)</label>
+            <div class="photo-upload-container">
+              <div id="photoPreview" class="photo-preview hidden">
+                <img id="previewImage" alt="Your photo">
+                <button type="button" id="removePhotoBtn" class="btn btn-secondary btn-small">Remove Photo</button>
+              </div>
+              <div id="photoUploadArea" class="photo-upload-area">
+                <input type="file" id="userPhoto" name="userPhoto" accept="image/png, image/jpeg" class="photo-input">
+                <div class="upload-placeholder">
+                  <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7,10 12,15 17,10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                  <p>Click to upload your photo</p>
+                  <p class="upload-hint">Makes the AI suggestions more personalized</p>
+                </div>
+              </div>
+              <p class="input-help">Your photo stays private—it's only shared securely with Gemini for analysis.</p>
+            </div>
+          </div>
+
+          <button type="submit" class="btn">Save Settings</button>
+        </form>
+        
+        <div id="status" class="status" style="display: none;"></div>
+      </section>
+    </div>
+  </main>
+
+  <div class="footer">More fun demos found <a href="https://neil-projects.vercel.app/" target="_blank" rel="noreferrer" style="color: var(--brand-start);">here</a> 😊</div>
+
+  <script src="options.js"></script>
+</body>
+</html>

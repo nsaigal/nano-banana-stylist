@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nano Banana Try-On</title>
+    <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+    <div class="sidepanel-container">
+        <div class="header">
+            <div class="header-content">
+                <h1>Nano Banana Try-On Assistant</h1>
+                <p>Try on any clothing item with AI</p>
+            </div>
+        </div>
+        
+        <div class="content" role="main">
+            <div class="step-section">
+                <h3>Step 1: Select an image</h3>
+                <button id="selectImageBtn" class="btn btn-primary" title="Pick any image on the current page">Select Image on This Page</button>
+                <div class="or-divider">
+                    <span>or</span>
+                </div>
+                <div class="manual-input">
+                    <input type="url" id="imageUrlInput" placeholder="Paste image URL here..." class="url-input" aria-label="Image URL input">
+                    <button id="loadImageBtn" class="btn btn-secondary" title="Load image from the provided URL">Load Image</button>
+                </div>
+                <div class="help-text">
+                    <small>💡 If image selection fails, you can paste the image URL directly.</small>
+                </div>
+                <div id="imagePreview" class="image-preview hidden">
+                    <img id="selectedImage" alt="Selected image">
+                    <button id="changeImageBtn" class="btn btn-secondary" title="Choose a different image">Change Image</button>
+                </div>
+            </div>
+            
+            <div class="step-section">
+                <h3>Step 2: Add your instructions</h3>
+                <textarea 
+                    id="promptInput" 
+                    placeholder="Make the shirt blue and the pants green, use my profile image as reference, make the background a tropical paradise"
+                    rows="4"
+                    maxlength="500"
+                ></textarea>
+                <div id="promptMeta" class="prompt-meta" aria-live="polite">0/500</div>
+                <div class="flex items-center mt-3">
+                    <input type="checkbox" id="includeProfileImage" class="mr-2 accent-blue-600">
+                    <label for="includeProfileImage" class="text-sm text-gray-700 select-none">Include my profile image</label>
+                </div>
+            </div>
+            
+            <div class="step-section">
+                <h3>Step 3: Generate new image</h3>
+                <button id="analyzeBtn" class="btn btn-primary" disabled aria-live="polite">Generate Image</button>
+                <div id="loadingSpinner" class="loading hidden" aria-live="polite" role="status">
+                    <div class="spinner"></div>
+                    <p>Making image...</p>
+                </div>
+            </div>
+            
+            <div id="results" class="results hidden" aria-live="polite">
+                <h3>Results</h3>
+                <div id="textResult" class="text-result"></div>
+                <div id="imageResult" class="image-result"></div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Works on any website • Powered by Google Gemini 2.5 Flash</p>
+        </div>
+    </div>
+    
+    <script src="sidepanel.js"></script>
+</body>
+</html>
